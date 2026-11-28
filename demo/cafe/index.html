@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ============================================================
+  ✏️ 書きかえる場所は、まずこの「お店の情報」だけです。
+  電話番号・Instagram・住所・営業時間は、ここを直すと
+  ページの中の全部の場所（ボタン・地図・「いま営業中」の表示・下の固定バー・Google向けの情報）に反映されます。
+  使わない項目は "" （空）にすると、そのボタンが自動で消えます。
+============================================================ -->
+<script>
+window.SHOP = {
+  name: "こもれび珈琲店",                    // 店名
+  nameKana: "こもれびこーひーてん",
+  catch: "朝8時から開いている、トーストとコーヒーのお店", // 一言紹介（Google・SNSで表示）
+  tel: "03-0000-0000",                       // 電話番号（"" で電話ボタンを消す）
+  instagram: "https://www.instagram.com/example", // InstagramのURL（"" で消す）
+  reserve: "",                               // 席の予約ページのURL（予約を受けないお店は "" のまま）
+  zip: "000-0000",
+  address: "東京都〇〇区〇〇町1-2-3 こもれびビル1F",
+  access: "〇〇駅 東口から徒歩3分",
+  // 曜日ごとの営業時間（"開店-閉店"）。お休みの日は "" にします。
+  // ここから「いま営業中」「本日の営業時間」が自動で表示されます。
+  week: { 月:"8:00-18:00", 火:"", 水:"8:00-18:00", 木:"8:00-18:00", 金:"8:00-20:00", 土:"9:00-20:00", 日:"9:00-18:00" },
+  lastOrder: 30,                             // ラストオーダーは閉店の何分前か（使わないときは 0）
+  closedNote: "火曜定休（祝日の場合は営業し、翌日休み）",
+  seats: "24席（カウンター6席・テーブル18席）",
+  payment: "現金・クレジットカード・交通系IC・QRコード決済"
+};
+</script>
+<title>こもれび珈琲店｜〇〇駅のカフェ・モーニング</title>
+<meta name="description" content="〇〇駅 東口から徒歩3分。朝8時から開いている、自家焙煎コーヒーと厚切りトーストのお店です。モーニング・ランチ・テイクアウトあり。">
+<meta property="og:title" content="こもれび珈琲店｜〇〇駅のカフェ・モーニング">
+<meta property="og:description" content="朝8時から。自家焙煎のコーヒーと、厚切りトーストのお店です。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* ============================================================
+  ✏️ 色を変えるときは、ここの色だけを変えます。
+  layout: 右上の黒板で「いま営業中か」がひと目で分かるファーストビュー。メニューは紙の品書きのような点線。
+============================================================ */
+:root{
+  --base:#EEF0EC;   /* 背景 */
+  --paper:#FFFFFF;  /* カードの背景 */
+  --ink:#231F1C;    /* 文字 */
+  --bean:#4A2F23;   /* メインの色（黒板・ボタン） */
+  --gold:#D69A1F;   /* 差し色（営業中・強調） */
+  --line:#D3D6D0;   /* 線 */
+  --soft:#5C5A55;   /* うすい文字 */
+  --decol:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.nb{display:inline-block}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--bean)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--decol);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.45}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:100;background:#fff;padding:8px 12px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(60px,9vw,104px)}
+.head{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,44px)}
+.lead{color:var(--soft);max-width:38em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--bean);color:#fff;border:2px solid var(--bean)}
+.btn:hover{background:#38231A;border-color:#38231A}
+.btn.ghost{background:transparent;color:var(--bean)}
+.btn.ghost:hover{background:#fff}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(238,240,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-family:var(--decol);font-weight:700;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+nav ul{display:flex;gap:24px;list-style:none;padding:0;font-size:14px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--bean);text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;background:#9A9890}
+.pill.open i{background:#2E9B5F;box-shadow:0 0 0 3px rgba(46,155,95,.18)}
+@media (max-width:860px){nav{display:none}}
+
+/* ファーストビュー */
+.hero{padding-block:clamp(32px,6vw,72px) clamp(56px,8vw,88px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-text{display:grid;gap:22px}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.45;letter-spacing:.02em}
+.hero-text p{color:var(--soft);max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.board{background:var(--bean);color:#F4EFE6;border-radius:22px;padding:clamp(22px,3vw,32px);display:grid;gap:16px;box-shadow:inset 0 0 0 8px #5A3A2C}
+.board .now{font-family:var(--decol);font-size:clamp(28px,3.4vw,36px);display:flex;align-items:center;gap:12px}
+.board .now i{width:14px;height:14px;border-radius:50%;background:#9A9890;flex:none}
+.board .now.open i{background:#5BD68E;box-shadow:0 0 0 5px rgba(91,214,142,.2)}
+.board .sub{color:#D9CFC2;font-size:15px}
+.week{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.week li{border:1px solid rgba(244,239,230,.25);border-radius:10px;padding:8px 2px;display:grid;gap:2px}
+.week b{font-family:var(--decol);font-size:16px}
+.week span{font-size:11px;color:#D9CFC2;font-variant-numeric:tabular-nums;line-height:1.4}
+.week li.today{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.week li.today span{color:var(--ink)}
+.week li.off span{color:#B7A99B}
+.board .note{font-size:13px;color:#D9CFC2;border-top:1px dashed rgba(244,239,230,.3);padding-top:12px}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr}}
+@media (max-width:420px){.week span{font-size:10px}}
+
+/* こだわり */
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0}
+.points li{display:grid;gap:12px;align-content:start}
+.points img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.points h3{font-size:20px}
+.points p{color:var(--soft);font-size:15px}
+@media (max-width:760px){.points{grid-template-columns:1fr}}
+
+/* メニュー */
+.menu-band{background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--bean);border-color:var(--bean);color:#fff}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px}
+.menu .time{grid-column:1/-1;font-size:14px;color:var(--soft);margin-bottom:8px}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:700}
+.item::after{content:"";order:2;border-bottom:2px dotted #B9B6AE;transform:translateY(-4px)}
+.item .yen{order:3;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item small{grid-column:1/-1;order:4;color:var(--soft);font-size:13px;margin-top:-4px}
+@media (max-width:760px){.menu{grid-template-columns:1fr}}
+.menu-note{margin-top:20px;font-size:13px;color:var(--soft);display:grid;gap:4px}
+
+/* お店のこと */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+.facts li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
+.facts svg{width:32px;height:32px;color:var(--bean)}
+.facts b{display:block;font-size:15px}
+.facts span{font-size:13px;color:var(--soft)}
+@media (max-width:860px){.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+
+/* よくある質問 */
+.faq{display:grid;gap:10px;max-width:800px}
+.faq details{background:#fff;border-radius:14px;border:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--bean);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 20px 18px;color:var(--soft)}
+
+/* アクセス */
+.access{background:var(--paper)}
+.access .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+.info{display:grid;grid-template-columns:7em minmax(0,1fr);border-top:1px solid var(--line)}
+.info dt,.info dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.info dt{font-weight:700;font-size:14px}
+.info dd{font-size:15px}
+.hours{display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.map{border-radius:20px;overflow:hidden;min-height:320px;background:var(--base);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+@media (max-width:760px){.access .in{grid-template-columns:1fr}.info{grid-template-columns:6em minmax(0,1fr)}}
+
+.last{background:var(--bean);color:#fff;text-align:center}
+.last .in{display:grid;gap:20px;justify-items:center}
+.last p{color:#D9CFC2}
+.last .btn{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.last .btn:hover{background:#E8B145}
+.last .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.last .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.tel-big{font-family:var(--decol);font-weight:700;font-size:clamp(26px,4vw,34px);color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+footer{padding-block:28px 120px;font-size:13px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (min-width:761px){footer{padding-bottom:28px}}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(238,240,236,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.dock a{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 4px;min-height:52px;border-radius:12px;font-size:12px;font-weight:700;text-decoration:none;color:var(--bean);background:#fff;border:1px solid var(--line)}
+.dock a.main{flex:1.4;background:var(--bean);color:#fff;border-color:var(--bean)}
+.dock svg{width:20px;height:20px}
+@media (max-width:760px){.dock{display:flex}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div style="background:#1D2130;color:#fff;font-size:13px;line-height:1.6;padding:8px max(16px,env(safe-area-inset-left,0px));text-align:center">これは「カフェ・飲食店向け LPテンプレート」の見本です。名前・住所・料金はすべて架空です。 <a data-demo-item href="https://se30-note.booth.pm/" style="color:#F2DDA4">BOOTHで見る（2,980円）</a></div>
+
+<header>
+  <div class="in bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4A2F23"/><path d="M9 14h12v4a6 6 0 0 1-12 0z" fill="#F4EFE6"/><path d="M21 15h2a2 2 0 0 1 0 4h-2" stroke="#F4EFE6" stroke-width="1.6" fill="none"/><path d="M12 8c0 2 2 2 2 4M16 8c0 2 2 2 2 4" stroke="#D69A1F" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span data-shop="name">こもれび珈琲店</span></a>
+    <nav aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#shop">お店のこと</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <span class="pill" data-status-pill><i></i><span>営業時間</span></span>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="in">
+    <!-- ✏️ 見出しと説明文 -->
+    <div class="hero-text">
+      <h1><span class="nb">朝8時から、</span><br><span class="nb">焼きたてのトーストと</span><br><span class="nb">一杯のコーヒーを。</span></h1>
+      <p>毎朝お店で焙煎したコーヒーと、近くのパン屋さんの食パンを厚切りにしたトースト。出勤前の15分でも、休日のゆっくりした朝にも。</p>
+      <div class="btns">
+        <a class="btn" href="#menu">メニューを見る</a>
+        <a class="btn ghost" href="#access">お店の場所</a>
+      </div>
+    </div>
+
+    <!-- 営業中かどうかは、「お店の情報」の week から自動で表示されます -->
+    <div class="board" aria-labelledby="board-title">
+      <h2 class="now" id="board-title" data-now><i></i><span>営業時間</span></h2>
+      <p class="sub" data-today>本日の営業時間</p>
+      <ul class="week" data-week></ul>
+      <p class="note" data-shop="closedNote">火曜定休</p>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ お店のこだわり（3つ）。写真は images/point1〜3.svg を差しかえ -->
+<section id="point" aria-labelledby="point-title" style="padding-top:0">
+  <div class="in">
+    <div class="head"><h2 id="point-title">お店のこと</h2></div>
+    <ul class="points">
+      <li><img src="images/point1.svg" alt="焙煎したてのコーヒー豆" width="800" height="600" loading="lazy"><h3>毎朝、お店で焙煎</h3><p>豆は週に4回、少しずつ焙煎しています。浅いりから深いりまで、その日のおすすめを黒板に書いています。</p></li>
+      <li><img src="images/point2.svg" alt="厚切りのトースト" width="800" height="600" loading="lazy"><h3>厚切り4cmのトースト</h3><p>近くのパン屋さんに焼いてもらう食パンを、注文を受けてから焼きます。バターは北海道産です。</p></li>
+      <li><img src="images/point3.svg" alt="窓ぎわのカウンター席" width="800" height="600" loading="lazy"><h3>ひとりでも入りやすい</h3><p>窓ぎわのカウンターは6席。電源とWi-Fiがあるので、少しのお仕事にも使えます。</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ✏️ メニュー：「タブ」ごとに中身があります。値段は税込の総額で書きます -->
+<section class="menu-band" id="menu" aria-labelledby="menu-title">
+  <div class="in">
+    <div class="head">
+      <h2 id="menu-title">メニュー</h2>
+      <p class="lead">表示はすべて税込です。テイクアウトもできます（ドリンクはテイクアウトのみ50円引き）。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="メニューの種類">
+      <button type="button" role="tab" id="t-morning" aria-controls="p-morning" aria-selected="true">モーニング</button>
+      <button type="button" role="tab" id="t-lunch" aria-controls="p-lunch" aria-selected="false" tabindex="-1">ランチ</button>
+      <button type="button" role="tab" id="t-drink" aria-controls="p-drink" aria-selected="false" tabindex="-1">ドリンク</button>
+      <button type="button" role="tab" id="t-sweets" aria-controls="p-sweets" aria-selected="false" tabindex="-1">スイーツ</button>
+    </div>
+    <div class="menu" role="tabpanel" id="p-morning" aria-labelledby="t-morning">
+      <p class="time">開店〜11:00（ドリンク代＋この値段）</p>
+      <div class="item"><b>厚切りバタートースト</b><span class="yen">＋200円</span><small>ゆで卵・小さなサラダつき</small></div>
+      <div class="item"><b>小倉トースト</b><span class="yen">＋250円</span><small>北海道産の小豆を、お店で炊いています</small></div>
+      <div class="item"><b>たまごサンド</b><span class="yen">＋350円</span><small>厚焼き卵と、からしマヨネーズ</small></div>
+      <div class="item"><b>ヨーグルトとグラノーラ</b><span class="yen">＋300円</span><small>季節の果物をのせて</small></div>
+    </div>
+    <div class="menu" role="tabpanel" id="p-lunch" aria-labelledby="t-lunch" hidden>
+      <p class="time">11:00〜15:00（なくなりしだい終わり）</p>
+      <div class="item"><b>本日のホットサンド</b><span class="yen">1,100円</span><small>スープ・サラダ・ドリンクつき</small></div>
+      <div class="item"><b>キーマカレー</b><span class="yen">1,200円</span><small>サラダ・ドリンクつき／辛さは控えめ</small></div>
+      <div class="item"><b>ナポリタン</b><span class="yen">1,150円</span><small>サラダ・ドリンクつき</small></div>
+    </div>
+    <div class="menu" role="tabpanel" id="p-drink" aria-labelledby="t-drink" hidden>
+      <p class="time">一日中</p>
+      <div class="item"><b>こもれびブレンド</b><span class="yen">500円</span><small>中深いり。苦みとコクのバランス</small></div>
+      <div class="item"><b>本日のシングルオリジン</b><span class="yen">600円</span><small>産地は黒板をご覧ください</small></div>
+      <div class="item"><b>カフェオレ</b><span class="yen">580円</span></div>
+      <div class="item"><b>アイスコーヒー</b><span class="yen">550円</span></div>
+      <div class="item"><b>紅茶（ダージリン）</b><span class="yen">550円</span></div>
+      <div class="item"><b>りんごジュース</b><span class="yen">500円</span><small>青森県産・ストレート</small></div>
+    </div>
+    <div class="menu" role="tabpanel" id="p-sweets" aria-labelledby="t-sweets" hidden>
+      <p class="time">一日中（ドリンクとセットで100円引き）</p>
+      <div class="item"><b>かためのプリン</b><span class="yen">480円</span></div>
+      <div class="item"><b>ベイクドチーズケーキ</b><span class="yen">520円</span></div>
+      <div class="item"><b>季節のタルト</b><span class="yen">580円</span><small>内容は季節で変わります</small></div>
+    </div>
+    <div class="menu-note">
+      <p>※ アレルギーのある方は、ご注文の前にスタッフにお知らせください。同じ厨房で小麦・卵・乳・そば・落花生などを使っています。</p>
+      <p>※ 上のメニューと値段は記入例です。お店の実際のメニューに書きかえてください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ お店の設備：使わない行は <li> から </li> までを消します -->
+<section id="shop" aria-labelledby="shop-title">
+  <div class="in">
+    <div class="head"><h2 id="shop-title">ご来店の前に</h2></div>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 18h16M6 18v-6h12v6M8 12V8h8v4"/></svg><div><b>席</b><span data-shop="seats">24席</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><div><b>Wi-Fi・電源</b><span>カウンター席にあります</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>全席禁煙</b><span>お店の前に灰皿はありません</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg><div><b>テイクアウト</b><span>全メニューできます</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="17" r="3"/><path d="M12 17h5l2-6h-6l-2-4H7"/></svg><div><b>ベビーカー</b><span>入口に段差はありません</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>お支払い</b><span data-shop="payment">現金・カード</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ✏️ よくある質問 -->
+<section id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="in">
+    <div class="head"><h2 id="faq-title">よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>予約はできますか？</summary><p>席のご予約は受けていません。6名以上の場合は、お電話でご相談ください。</p></details>
+      <details><summary>コーヒー豆だけ買えますか？</summary><p>はい。100gから、お好みの挽き方でお分けします。</p></details>
+      <details><summary>子ども連れでも入れますか？</summary><p>はい。子ども用のいすと、取り分け用のお皿があります。</p></details>
+      <details><summary>パソコンで作業してもいいですか？</summary><p>カウンター席でどうぞ。混み合う12時〜13時は、1時間ほどでのご利用をお願いしています。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="access" id="access" aria-labelledby="access-title">
+  <div class="in">
+    <div>
+      <div class="head"><h2 id="access-title">アクセス・営業時間</h2></div>
+      <dl class="info">
+        <dt>住所</dt><dd>〒<span data-shop="zip">000-0000</span><br><span data-shop="address">東京都〇〇区〇〇町1-2-3</span></dd>
+        <dt>アクセス</dt><dd data-shop="access">〇〇駅 東口から徒歩3分</dd>
+        <dt>営業時間</dt><dd><div class="hours" data-hours></div></dd>
+        <dt>お休み</dt><dd data-shop="closedNote">火曜定休</dd>
+        <dt>電話</dt><dd><a data-link="tel" data-shop="tel" href="#">03-0000-0000</a></dd>
+      </dl>
+    </div>
+    <div class="map" data-map></div>
+  </div>
+</section>
+
+<section class="last" aria-labelledby="last-title">
+  <div class="in">
+    <h2 id="last-title">今日も、お待ちしています。</h2>
+    <p>その日のおすすめの豆や、季節のタルトは Instagram でお知らせしています。</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" data-link="instagram" href="#">Instagramを見る</a>
+      <a class="btn ghost" data-link="reserve" href="#">席を予約する</a>
+    </div>
+    <a class="tel-big" data-link="tel" data-shop="tel" href="#">03-0000-0000</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><span>© <span data-year></span> <span data-shop="name">こもれび珈琲店</span></span></div>
+</footer>
+
+<div class="dock" aria-label="お問い合わせ・地図">
+  <a data-link="tel" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話</a>
+  <a class="main" data-link="maps" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>地図を開く</a>
+  <a data-link="instagram" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+</div>
+
+<!-- ここから下は、さわらなくて大丈夫です -->
+<script>
+(function(){
+  var S = window.SHOP || {};
+  var DAYS = ["日","月","火","水","木","金","土"], ORDER = ["月","火","水","木","金","土","日"];
+  document.querySelectorAll("[data-shop]").forEach(function(el){ var v = S[el.getAttribute("data-shop")]; if (v) el.textContent = v; });
+  if (S.address) S.maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.address);
+  document.querySelectorAll("[data-link]").forEach(function(el){
+    var k = el.getAttribute("data-link");
+    var v = k === "tel" ? (S.tel ? "tel:" + S.tel.replace(/[^0-9+]/g, "") : "") : S[k];
+    if (v) { el.href = v; if (/^https?:/.test(v)) { el.target = "_blank"; el.rel = "noopener"; } } else { el.hidden = true; }
+  });
+  var W = S.week || {};
+  function span(t){ var m = /^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/.exec((t||"").trim()); return m ? [m[1]*60 + +m[2], m[3]*60 + +m[4]] : null; }
+  function hm(n){ return Math.floor(n/60) + ":" + ("0" + n%60).slice(-2); }
+  var now = new Date(), today = DAYS[now.getDay()], mins = now.getHours()*60 + now.getMinutes(), sp = span(W[today]);
+  var lo = +S.lastOrder || 0, open = sp && mins >= sp[0] && mins < sp[1];
+  var label, sub;
+  if (open) { label = "いま営業中"; sub = "本日は " + hm(sp[1]) + " まで" + (lo ? "（ラストオーダー " + hm(sp[1]-lo) + "）" : ""); }
+  else if (sp && mins < sp[0]) { label = "準備中"; sub = "本日は " + hm(sp[0]) + " に開店します"; }
+  else {
+    label = sp ? "本日の営業は終了" : "本日はお休み";
+    for (var i = 1; i <= 7; i++) { var d = DAYS[(now.getDay()+i)%7], s2 = span(W[d]); if (s2) { sub = "次の営業は " + (i === 1 ? "明日" : d + "曜日") + " " + hm(s2[0]) + " から"; break; } }
+  }
+  var nowEl = document.querySelector("[data-now]");
+  if (nowEl) { nowEl.classList.toggle("open", !!open); nowEl.querySelector("span").textContent = label; }
+  var t = document.querySelector("[data-today]"); if (t) t.textContent = sub || "";
+  var pill = document.querySelector("[data-status-pill]");
+  if (pill) { pill.classList.toggle("open", !!open); pill.querySelector("span").textContent = label; }
+  var wk = document.querySelector("[data-week]");
+  if (wk) wk.innerHTML = ORDER.map(function(d){ var s = span(W[d]);
+    return '<li class="' + (d === today ? "today " : "") + (s ? "" : "off") + '"><b>' + d + "</b><span>" + (s ? hm(s[0]) + "<br>" + hm(s[1]) : "休み") + "</span></li>"; }).join("");
+  var h = document.querySelector("[data-hours]");
+  if (h) h.innerHTML = ORDER.map(function(d){ var s = span(W[d]); return "<span><b>" + d + "</b>　" + (s ? hm(s[0]) + " – " + hm(s[1]) : "休み") + "</span>"; }).join("");
+  var m = document.querySelector("[data-map]");
+  if (m && S.address) { var f = document.createElement("iframe"); f.title = "地図：" + S.address; f.loading = "lazy";
+    f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(S.address) + "&z=16&output=embed"; m.appendChild(f); }
+  document.querySelectorAll("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
+
+  /* メニューのタブ */
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function sel(tab){ tabs.forEach(function(x){ var on = x === tab; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); }
+  tabs.forEach(function(x, i){ x.addEventListener("click", function(){ sel(x); });
+    x.addEventListener("keydown", function(e){ var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (n) { var y = tabs[(i + n + tabs.length) % tabs.length]; sel(y); y.focus(); } }); });
+
+  var EN = {月:"Mo",火:"Tu",水:"We",木:"Th",金:"Fr",土:"Sa",日:"Su"};
+  var ld = { "@context":"https://schema.org", "@type":"CafeOrCoffeeShop", "name":S.name, "alternateName":S.nameKana,
+    "description":S.catch, "telephone":S.tel, "url":location.href.split("#")[0],
+    "address":{ "@type":"PostalAddress", "postalCode":S.zip, "streetAddress":S.address, "addressCountry":"JP" },
+    "openingHours": ORDER.filter(function(d){ return span(W[d]); }).map(function(d){ var s = span(W[d]); return EN[d] + " " + ("0"+hm(s[0])).slice(-5) + "-" + ("0"+hm(s[1])).slice(-5); }) };
+  var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

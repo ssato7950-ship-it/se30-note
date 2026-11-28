@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ============================================================
+  ✏️ 書きかえる場所は、まずこの「会社の情報」だけです。
+  電話番号・見積もりフォーム・LINE・住所・受付時間・許可番号は、ここを直すと
+  ページの中の全部の場所（ボタン・地図・下の固定バー・Google向けの情報）に反映されます。
+  使わない項目は "" （空）にすると、そのボタンが自動で消えます。
+============================================================ -->
+<script>
+window.SHOP = {
+  name: "まるき工務店",                       // 会社名
+  nameKana: "まるきこうむてん",
+  catch: "地元で40年。水まわり・内装・外壁のリフォームと新築の工務店", // 一言紹介（Google・SNSで表示）
+  tel: "0120-000-000",                       // 電話番号（"" で電話ボタンを消す）
+  estimate: "https://example.com/form",      // 見積もり依頼フォームのURL（Googleフォームなど。"" で消す）
+  line: "https://line.me/R/ti/p/@example",   // LINE公式アカウントのURL（"" で消す）
+  zip: "000-0000",
+  address: "〇〇県〇〇市〇〇町7-8-9",
+  area: "〇〇市・△△市・□□町（車で40分ほどの範囲）", // 工事に伺える地域
+  hours: [
+    ["月〜土", "8:00 – 18:00"],
+    ["休み", "日曜・祝日（工事は日曜も行うことがあります）"]
+  ],
+  telNote: "受付 8:00〜18:00（日曜・祝日休み）", // 画面上の電話番号の下に出る一言
+  license: "〇〇県知事許可（般-00）第000000号",  // 建設業の許可番号
+  founded: "1985年",
+  insurance: "リフォーム瑕疵保険 登録事業者／工事賠償責任保険 加入"
+};
+</script>
+<title>まるき工務店｜〇〇市のリフォーム・水まわり・外壁</title>
+<meta name="description" content="〇〇市で40年の工務店です。キッチン・お風呂・トイレの水まわり、内装、外壁・屋根のリフォームまで。現地調査とお見積もりは無料です。">
+<meta property="og:title" content="まるき工務店｜〇〇市のリフォーム">
+<meta property="og:description" content="水まわり・内装・外壁のリフォーム。現地調査とお見積もりは無料です。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* ============================================================
+  ✏️ 色を変えるときは、ここの色だけを変えます。
+  layout: 工事の前と後をくらべるスライダーのファーストビュー。図面のような方眼と寸法線。
+============================================================ */
+:root{
+  --base:#F3F4F2;   /* 背景 */
+  --ink:#1D2327;    /* 文字 */
+  --navy:#23415E;   /* メインの色（ボタン・見出し） */
+  --wood:#B98A55;   /* 差し色（木の色） */
+  --grid:#E2E5E3;   /* 方眼の線 */
+  --line:#CDD2D4;   /* 線 */
+  --soft:#525B61;   /* うすい文字 */
+  --bold:"M PLUS 1","Hiragino Sans","Yu Gothic",sans-serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.nb{display:inline-block}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--bold);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.45}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:100;background:#fff;padding:8px 12px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(60px,9vw,104px)}
+.head{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,44px)}
+.head .no{font-family:var(--bold);font-weight:700;font-size:13px;color:var(--wood);letter-spacing:.08em}
+.lead{color:var(--soft);max-width:40em}
+.grid-bg{background-color:var(--base);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.btn:hover{background:#18304A;border-color:#18304A}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#E9EEF3}
+.btn small{font-weight:500;font-size:12px;opacity:.85}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{font-family:var(--bold);font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+nav ul{display:flex;gap:22px;list-style:none;padding:0;font-size:14px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--navy);text-decoration:underline}
+.bar-right{display:flex;align-items:center;gap:16px}
+.bar-tel{display:grid;line-height:1.3;text-align:right;text-decoration:none;color:var(--ink)}
+.bar-tel b{font-family:var(--bold);font-size:20px;font-variant-numeric:tabular-nums}
+.bar-tel small{font-size:11px;color:var(--soft)}
+.bar .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media (max-width:960px){nav{display:none}}
+@media (max-width:760px){.bar-right{display:none}}
+
+/* ファーストビュー */
+.hero{padding-block:clamp(32px,5vw,64px) clamp(56px,8vw,88px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px);align-items:center}
+.hero-text{display:grid;gap:22px}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.4}
+.hero-text p{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.badges li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--wood);padding:6px 12px;font-size:13px;font-weight:700}
+.ba{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);touch-action:pan-y;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .tag{position:absolute;top:12px;font-family:var(--bold);font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px;background:rgba(29,35,39,.85);color:#fff}
+.ba .tag.l{left:12px}.ba .tag.r{right:12px;background:var(--wood);color:var(--ink)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba .handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--navy);font-size:11px;font-weight:700;white-space:nowrap;padding:8px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-cap{margin-top:10px;font-size:13px;color:var(--soft)}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr}}
+
+/* 場所をえらぶ */
+.where{background:#fff;border-block:1px solid var(--line)}
+.places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.places button{font:inherit;display:grid;justify-items:center;gap:6px;padding:16px 6px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.places svg{width:34px;height:34px;color:var(--navy)}
+.places button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.places button[aria-pressed="true"] svg{color:#fff}
+@media (max-width:760px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px);background:var(--base)}
+.result dl{display:grid;gap:14px}
+.result dt{font-size:13px;color:var(--soft)}
+.result dd{font-family:var(--bold);font-weight:800;font-size:clamp(22px,2.8vw,28px);font-variant-numeric:tabular-nums;line-height:1.4}
+.result h3{font-size:18px;margin-bottom:8px}
+.result ul{padding-left:1.2em;display:grid;gap:4px}
+.result .note{font-size:13px;color:var(--soft);margin-top:12px}
+@media (max-width:760px){.result{grid-template-columns:1fr}}
+
+/* 施工事例 */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0}
+.cases li{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid}
+.cases img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.cases .body{padding:18px;display:grid;gap:10px}
+.cases h3{font-size:18px}
+.cases dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.cases dt{color:var(--soft)}
+.cases dd{font-variant-numeric:tabular-nums}
+.cases p{font-size:14px;color:var(--soft)}
+@media (max-width:860px){.cases{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cases{grid-template-columns:1fr}}
+
+/* 流れ */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.steps li{padding:20px 16px;display:grid;gap:8px;align-content:start;counter-increment:s;border-right:1px solid var(--line)}
+.steps li:last-child{border-right:0}
+.steps li::before{content:"STEP " counter(s);font-family:var(--bold);font-weight:700;font-size:12px;color:var(--wood);letter-spacing:.06em}
+.steps h3{font-size:16px}
+.steps p{font-size:13px;color:var(--soft)}
+.steps .free{display:inline-block;font-size:11px;font-weight:700;background:var(--wood);color:var(--ink);padding:1px 8px;border-radius:3px;justify-self:start}
+@media (max-width:960px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li:nth-child(3){border-right:0}.steps li:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0}}
+
+/* 会社 */
+.company .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.company img{border-radius:10px;aspect-ratio:4/5;object-fit:cover;background:#fff}
+.company .msg{display:grid;gap:14px}
+.company .name{font-family:var(--bold);font-weight:800;font-size:20px}
+.company .role{font-size:14px;color:var(--soft)}
+.table{display:grid;grid-template-columns:9em minmax(0,1fr);border-top:1px solid var(--line);margin-top:8px}
+.table dt,.table dd{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.table dt{font-weight:700}
+@media (max-width:760px){.company .in{grid-template-columns:1fr}.company img{max-width:260px}.table{grid-template-columns:7em minmax(0,1fr)}}
+
+/* よくある質問 */
+.faq-band{background:#fff;border-top:1px solid var(--line)}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--base);border-radius:8px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--navy);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 20px 18px;color:var(--soft)}
+
+/* アクセス */
+.access .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+.hours{display:grid;gap:2px}
+.map{border-radius:10px;overflow:hidden;min-height:320px;background:#fff;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+@media (max-width:760px){.access .in{grid-template-columns:1fr}}
+
+.last{background:var(--navy);color:#fff;text-align:center}
+.last .in{display:grid;gap:20px;justify-items:center}
+.last p{color:#C9D5E1}
+.last .btn{background:var(--wood);color:var(--ink);border-color:var(--wood)}
+.last .btn:hover{background:#CB9D69}
+.last .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.last .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.tel-big{font-family:var(--bold);font-weight:800;font-size:clamp(28px,4.4vw,40px);color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.03em;line-height:1.2}
+
+footer{padding-block:28px 120px;font-size:13px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (min-width:761px){footer{padding-bottom:28px}}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.dock a{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 4px;min-height:52px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line)}
+.dock a.main{flex:1.5;background:var(--navy);color:#fff;border-color:var(--navy)}
+.dock svg{width:20px;height:20px}
+@media (max-width:760px){.dock{display:flex}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div style="background:#1D2130;color:#fff;font-size:13px;line-height:1.6;padding:8px max(16px,env(safe-area-inset-left,0px));text-align:center">これは「工務店・リフォーム向け LPテンプレート」の見本です。名前・住所・料金はすべて架空です。 <a data-demo-item href="https://se30-note.booth.pm/" style="color:#F2DDA4">BOOTHで見る（2,980円）</a></div>
+
+<header>
+  <div class="in bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#23415E"/><path d="M6 16 16 7l10 9" stroke="#B98A55" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M10 15v10h12V15" stroke="#fff" stroke-width="2.4" fill="none"/></svg><span data-shop="name">まるき工務店</span></a>
+    <nav aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#where">費用の目安</a></li>
+        <li><a href="#cases">施工事例</a></li>
+        <li><a href="#flow">工事の流れ</a></li>
+        <li><a href="#company">会社のこと</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <div class="bar-right">
+      <a class="bar-tel" data-link="tel" href="#"><b data-shop="tel">0120-000-000</b><small data-shop="telNote">受付 8:00〜18:00（日曜・祝日休み）</small></a>
+      <a class="btn" data-link="estimate" href="#">無料で見積もり</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero grid-bg" id="top">
+  <div class="in">
+    <!-- ✏️ 見出しと説明文 -->
+    <div class="hero-text">
+      <h1><span class="nb">地元で40年。</span><br><span class="nb">小さな修理から、</span><span class="nb">家まるごとの</span><span class="nb">リフォームまで。</span></h1>
+      <p>水もれ1か所の修理から、キッチン・お風呂の入れかえ、外壁の塗りかえまで。調査から工事、工事のあとの点検まで、同じ担当者がうかがいます。</p>
+      <div class="btns">
+        <a class="btn" data-link="estimate" href="#">無料で見積もりを頼む</a>
+        <a class="btn ghost" data-link="tel" href="#">電話で相談する</a>
+      </div>
+      <ul class="badges"><li>現地調査・見積もり 無料</li><li>建設業許可あり</li><li>工事後の無料点検</li></ul>
+    </div>
+
+    <!-- ✏️ 工事の前と後の写真：images/before.svg と images/after.svg を差しかえ（同じ向き・同じ大きさで撮った写真がおすすめ） -->
+    <figure style="margin:0">
+      <div class="ba" style="--pos:50%">
+        <img src="images/before.svg" alt="工事の前のキッチン" width="800" height="600">
+        <img class="after" src="images/after.svg" alt="工事の後のキッチン" width="800" height="600">
+        <span class="tag l">工事の前</span><span class="tag r">工事の後</span>
+        <span class="handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="工事の前と後をくらべる（左右に動かします）">
+      </div>
+      <figcaption class="ba-cap">キッチンの入れかえ（築28年・戸建て）　工期5日</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ✏️ 場所ごとの費用の目安：ファイルの下の方の「PLACES」の文章と金額を書きかえます -->
+<section class="where" id="where" aria-labelledby="where-title">
+  <div class="in">
+    <div class="head">
+      <p class="no">COST</p>
+      <h2 id="where-title">どこを直したいですか？</h2>
+      <p class="lead">場所をえらぶと、これまでの工事から出した費用と工期の目安が出ます。</p>
+    </div>
+    <div class="places" role="group" aria-label="直したい場所">
+      <button type="button" data-place="kitchen" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="14" width="24" height="12" rx="1"/><path d="M4 18h24M10 10h4M18 10h4M12 8v2M20 8v2"/></svg>キッチン</button>
+      <button type="button" data-place="bath" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16h24v3a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM8 16V7a3 3 0 0 1 6 0M9 25l-1 3M23 25l1 3"/></svg>お風呂</button>
+      <button type="button" data-place="toilet" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="4" width="10" height="9" rx="1"/><path d="M6 13h18a6 6 0 0 1-6 7h-6a6 6 0 0 1-6-7zM12 20v8h8v-8"/></svg>トイレ</button>
+      <button type="button" data-place="interior" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 27V8l11-4 11 4v19M5 27h22M12 27v-8h8v8"/></svg>内装・床</button>
+      <button type="button" data-place="exterior" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 16 5l13 10M6 13v14h20V13M11 19h4v4h-4zM19 19h3v8"/></svg>外壁・屋根</button>
+    </div>
+    <div class="result" aria-live="polite">
+      <dl>
+        <div><dt>費用の目安（税込）</dt><dd data-r="cost">80万〜150万円</dd></div>
+        <div><dt>工期の目安</dt><dd data-r="days">4〜6日</dd></div>
+      </dl>
+      <div>
+        <h3 data-r="title">キッチンの入れかえ</h3>
+        <ul data-r="list"><li>システムキッチンへの入れかえ</li><li>コンロをIHに変える</li><li>壁と床のはりかえも一緒に</li></ul>
+        <p class="note" data-r="note">古いキッチンの処分費をふくみます。配管の位置を大きく動かす場合は、別に費用がかかります。</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:16px;font-size:14px">※ 目安です。正式な金額は、現地調査のあとのお見積もりでお伝えします。現地調査とお見積もりは無料で、お断りいただいても費用はかかりません。</p>
+  </div>
+</section>
+
+<!-- ✏️ 施工事例：<li> から </li> までが1件です。写真は images/case1〜3.svg を差しかえ -->
+<section id="cases" aria-labelledby="cases-title">
+  <div class="in">
+    <div class="head"><p class="no">WORKS</p><h2 id="cases-title">施工事例</h2></div>
+    <ul class="cases">
+      <li><img src="images/case1.svg" alt="ユニットバスに入れかえたお風呂" width="800" height="600" loading="lazy"><div class="body"><h3>寒いお風呂を、ユニットバスに</h3><dl><dt>場所</dt><dd>〇〇市・戸建て（築35年）</dd><dt>費用</dt><dd>128万円（税込）</dd><dt>工期</dt><dd>6日</dd></dl><p>タイルのお風呂から、断熱つきのユニットバスへ。入口の段差もなくしました。</p></div></li>
+      <li><img src="images/case2.svg" alt="塗りかえた外壁" width="800" height="600" loading="lazy"><div class="body"><h3>外壁と屋根を、まとめて塗りかえ</h3><dl><dt>場所</dt><dd>△△市・戸建て（築22年）</dd><dt>費用</dt><dd>165万円（税込）</dd><dt>工期</dt><dd>14日</dd></dl><p>足場を1回で済ませるため、外壁と屋根を同時に。ひび割れの補修もふくみます。</p></div></li>
+      <li><img src="images/case3.svg" alt="手すりをつけた廊下" width="800" height="600" loading="lazy"><div class="body"><h3>廊下とトイレに手すり</h3><dl><dt>場所</dt><dd>〇〇市・マンション（築30年）</dd><dt>費用</dt><dd>9万8千円（税込）</dd><dt>工期</dt><dd>1日</dd></dl><p>介護保険の住宅改修を使い、ご負担は一部になりました。申請もお手伝いしています。</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ✏️ 工事の流れ（順番があるので番号つき） -->
+<section class="grid-bg" id="flow" aria-labelledby="flow-title">
+  <div class="in">
+    <div class="head"><p class="no">FLOW</p><h2 id="flow-title">ご相談から工事のあとまで</h2></div>
+    <ol class="steps">
+      <li><span class="free">無料</span><h3>ご相談</h3><p>電話・フォーム・LINEで。写真を送っていただくと話が早く進みます。</p></li>
+      <li><span class="free">無料</span><h3>現地調査</h3><p>担当者がうかがい、寸法と傷みぐあいを見ます。約1時間です。</p></li>
+      <li><span class="free">無料</span><h3>お見積もり</h3><p>1週間ほどで、工事の内容と金額を書いた見積書をお持ちします。</p></li>
+      <li><h3>ご契約</h3><p>内容に納得いただけたら、契約書を取りかわします。</p></li>
+      <li><h3>工事</h3><p>工事の前に、ご近所へのあいさつもこちらで行います。</p></li>
+      <li><span class="free">無料</span><h3>引き渡し・点検</h3><p>1年後・3年後に、無料で点検にうかがいます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ✏️ 会社のこと：写真は images/owner.svg を差しかえ -->
+<section class="company" id="company" aria-labelledby="company-title">
+  <div class="in">
+    <img src="images/owner.svg" alt="代表 丸木の写真" width="480" height="600" loading="lazy">
+    <div class="msg">
+      <div class="head" style="margin-bottom:0"><p class="no">COMPANY</p><h2 id="company-title">会社のこと</h2></div>
+      <p>父の代から、この町で家の修理をしてきました。「頼んでよかった」と思っていただくために、できないことはできないとお伝えし、必要のない工事はすすめません。</p>
+      <p class="role">代表取締役（一級建築施工管理技士）</p>
+      <p class="name">丸木 健太</p>
+      <dl class="table">
+        <dt>会社名</dt><dd data-shop="name">まるき工務店</dd>
+        <dt>創業</dt><dd data-shop="founded">1985年</dd>
+        <dt>建設業許可</dt><dd data-shop="license">〇〇県知事許可</dd>
+        <dt>保険</dt><dd data-shop="insurance">工事賠償責任保険 加入</dd>
+        <dt>工事に伺える地域</dt><dd data-shop="area">〇〇市・△△市</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ よくある質問 -->
+<section class="faq-band" id="faq" aria-labelledby="faq-title">
+  <div class="in">
+    <div class="head"><p class="no">FAQ</p><h2 id="faq-title">よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>見積もりだけでも大丈夫ですか？</summary><p>はい。現地調査とお見積もりは無料です。ほかの会社とくらべていただいてもかまいません。</p></details>
+      <details><summary>工事中も家に住めますか？</summary><p>ほとんどの工事は住みながらできます。お風呂の工事中は、近くの銭湯の回数券をお渡ししています。</p></details>
+      <details><summary>補助金は使えますか？</summary><p>省エネ（断熱窓・給湯器など）やバリアフリーの工事は、国や市の補助金が使える場合があります。年度ごとに内容が変わるので、ご相談のときにお調べします。</p></details>
+      <details><summary>支払いはいつですか？</summary><p>100万円以上の工事は、契約時に3割、工事が終わってから残りをお願いしています。それより小さい工事は、工事のあとにまとめてお支払いいただきます。</p></details>
+      <details><summary>工事のあとに不具合が出たら？</summary><p>保証の期間は、工事の内容ごとに保証書でお渡しします。期間をすぎても、まずはご連絡ください。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="access" id="access" aria-labelledby="access-title">
+  <div class="in">
+    <div>
+      <div class="head"><p class="no">ACCESS</p><h2 id="access-title">会社の場所・受付時間</h2></div>
+      <dl class="table">
+        <dt>住所</dt><dd>〒<span data-shop="zip">000-0000</span><br><span data-shop="address">〇〇県〇〇市〇〇町7-8-9</span></dd>
+        <dt>受付時間</dt><dd><div class="hours" data-hours></div></dd>
+        <dt>工事に伺える地域</dt><dd data-shop="area">〇〇市・△△市</dd>
+        <dt>電話</dt><dd><a data-link="tel" data-shop="tel" href="#">0120-000-000</a></dd>
+      </dl>
+    </div>
+    <div class="map" data-map></div>
+  </div>
+</section>
+
+<section class="last" aria-labelledby="last-title">
+  <div class="in">
+    <h2 id="last-title">まずは、気になるところを教えてください。</h2>
+    <p>写真を送っていただければ、だいたいの費用を先にお伝えすることもできます。</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" data-link="estimate" href="#">無料で見積もりを頼む</a>
+      <a class="btn ghost" data-link="line" href="#">LINEで写真を送る</a>
+    </div>
+    <a class="tel-big" data-link="tel" data-shop="tel" href="#">0120-000-000</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><span>© <span data-year></span> <span data-shop="name">まるき工務店</span></span><span data-shop="license">〇〇県知事許可</span></div>
+</footer>
+
+<div class="dock" aria-label="お問い合わせ">
+  <a data-link="tel" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話</a>
+  <a class="main" data-link="estimate" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></svg>無料見積もり</a>
+  <a data-link="line" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 20l1.4-3.6C4 15 3 13.4 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/></svg>LINE</a>
+</div>
+
+<!-- ✏️ 場所ごとの費用の目安（実際の工事の金額をもとに書きます。「最安」「業界一」などの言い方は使わないでください） -->
+<script>
+window.PLACES = {
+  kitchen:  { title:"キッチンの入れかえ", cost:"80万〜150万円", days:"4〜6日",
+    list:["システムキッチンへの入れかえ","コンロをIHに変える","壁と床のはりかえも一緒に"],
+    note:"古いキッチンの処分費をふくみます。配管の位置を大きく動かす場合は、別に費用がかかります。" },
+  bath:     { title:"お風呂の入れかえ", cost:"90万〜160万円", days:"5〜7日",
+    list:["タイルのお風呂からユニットバスへ","入口の段差をなくす","浴室暖房乾燥機をつける"],
+    note:"マンションは、管理組合への届け出が必要なことがあります。届け出のお手伝いもします。" },
+  toilet:   { title:"トイレの交換", cost:"20万〜45万円", days:"1〜2日",
+    list:["節水型のトイレに交換","床と壁紙のはりかえ","手すりをつける"],
+    note:"和式から洋式に変える場合は、床の工事が増えるため、上の目安より高くなります。" },
+  interior: { title:"内装・床のリフォーム", cost:"6畳 15万〜40万円", days:"2〜5日",
+    list:["壁紙・天井のはりかえ","畳からフローリングへ","収納を増やす"],
+    note:"家具の移動もお手伝いします。大きな家具が多い場合は、事前にご相談ください。" },
+  exterior: { title:"外壁・屋根の塗りかえ", cost:"100万〜200万円", days:"10〜20日",
+    list:["外壁の塗りかえ・ひび割れの補修","屋根の塗りかえ・板金の交換","雨どいの交換"],
+    note:"足場代をふくみます（30坪ほどの2階建ての場合）。天気によって工期がのびることがあります。" }
+};
+</script>
+
+<!-- ここから下は、さわらなくて大丈夫です -->
+<script>
+(function(){
+  var S = window.SHOP || {}, P = window.PLACES || {};
+  document.querySelectorAll("[data-shop]").forEach(function(el){ var v = S[el.getAttribute("data-shop")]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-link]").forEach(function(el){
+    var k = el.getAttribute("data-link");
+    var v = k === "tel" ? (S.tel ? "tel:" + S.tel.replace(/[^0-9+]/g, "") : "") : S[k];
+    if (v) { el.href = v; if (/^https?:/.test(v)) { el.target = "_blank"; el.rel = "noopener"; } } else { el.hidden = true; }
+  });
+  var h = document.querySelector("[data-hours]");
+  if (h && S.hours) h.innerHTML = S.hours.map(function(r){ return "<span><b>" + r[0] + "</b>　" + r[1] + "</span>"; }).join("");
+  var m = document.querySelector("[data-map]");
+  if (m && S.address) { var f = document.createElement("iframe"); f.title = "地図：" + S.address; f.loading = "lazy";
+    f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(S.address) + "&z=15&output=embed"; m.appendChild(f); }
+  document.querySelectorAll("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
+
+  /* 工事の前と後 */
+  document.querySelectorAll(".ba").forEach(function(box){
+    var r = box.querySelector("input");
+    r.addEventListener("input", function(){ box.style.setProperty("--pos", r.value + "%"); });
+  });
+
+  /* 場所をえらぶ */
+  function pick(key){
+    var p = P[key]; if (!p) return;
+    document.querySelectorAll("[data-place]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-place") === key ? "true" : "false"); });
+    ["title","cost","days","note"].forEach(function(k){ document.querySelector('[data-r="' + k + '"]').textContent = p[k]; });
+    document.querySelector('[data-r="list"]').innerHTML = p.list.map(function(t){ return "<li>" + t + "</li>"; }).join("");
+  }
+  document.querySelectorAll("[data-place]").forEach(function(b){ b.addEventListener("click", function(){ pick(b.getAttribute("data-place")); }); });
+  pick("kitchen");
+
+  var ld = { "@context":"https://schema.org", "@type":"HomeAndConstructionBusiness", "name":S.name, "alternateName":S.nameKana,
+    "description":S.catch, "telephone":S.tel, "url":location.href.split("#")[0], "areaServed":S.area, "foundingDate":S.founded,
+    "address":{ "@type":"PostalAddress", "postalCode":S.zip, "streetAddress":S.address, "addressCountry":"JP" } };
+  var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

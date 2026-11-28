@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ============================================================
+  ✏️ 書きかえる場所は、まずこの「お店の情報」だけです。
+  電話番号・予約ページ・LINE・Instagram・住所・営業時間は、ここを直すと
+  ページの中の全部の場所（ボタン・地図・下の固定バー・Google向けの情報）に反映されます。
+  使わない項目は "" （空）にすると、そのボタンが自動で消えます。
+============================================================ -->
+<script>
+window.SHOP = {
+  name: "nail & lash mimosa",                // 店名
+  nameKana: "ネイルアンドラッシュ ミモザ",
+  catch: "〇〇駅のネイル・まつげエクステのサロン", // 一言紹介（Google・SNSで表示）
+  tel: "03-0000-0000",                       // 電話番号（"" で電話ボタンを消す）
+  reserve: "https://example.com/reserve",    // ネット予約のURL（"" で消す）
+  line: "https://line.me/R/ti/p/@example",   // LINE公式アカウントのURL（"" で消す）
+  instagram: "https://www.instagram.com/example", // InstagramのURL（"" で消す）
+  zip: "000-0000",
+  address: "東京都〇〇区〇〇町2-3-4 ミモザビル3F",
+  access: "〇〇駅 西口から徒歩2分",
+  hours: [
+    ["平日", "10:00 – 20:00（最終受付 18:30）"],
+    ["土日祝", "10:00 – 19:00（最終受付 17:30）"],
+    ["休み", "毎週水曜"]
+  ],
+  seats: "ネイル2席・まつげ1席（個室あり）",
+  payment: "現金・クレジットカード・QRコード決済"
+};
+</script>
+<title>nail & lash mimosa｜〇〇駅のネイル・まつげエクステ</title>
+<meta name="description" content="〇〇駅 西口から徒歩2分のネイル・まつげエクステのサロン。ワンカラーから季節のデザインまで。初めての方は、デザインを一緒に決める時間をとっています。">
+<meta property="og:title" content="nail & lash mimosa｜〇〇駅のネイル・まつげエクステ">
+<meta property="og:description" content="ワンカラーから季節のデザインまで。初めての方も、デザインを一緒に決められます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* ============================================================
+  ✏️ 色を変えるときは、ここの色だけを変えます。
+  layout: デザイン写真がならぶファーストビュー。下で「シンプル」「オフィス」などに絞りこめるギャラリー。
+============================================================ */
+:root{
+  --base:#FBF6F5;   /* 背景 */
+  --ink:#2B2326;    /* 文字 */
+  --rose:#A8405F;   /* メインの色（ボタン・見出し） */
+  --blush:#F1DDE1;  /* 帯の背景 */
+  --mimosa:#E9C34A; /* 差し色 */
+  --line:#E5D2D6;   /* 線 */
+  --soft:#665A5E;   /* うすい文字 */
+  --hand:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.nb{display:inline-block}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--hand);font-weight:600;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.45}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:100;background:#fff;padding:8px 12px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(60px,9vw,104px)}
+.head{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,44px)}
+.lead{color:var(--soft);max-width:38em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--rose);color:#fff;border:2px solid var(--rose)}
+.btn:hover{background:#8E3350;border-color:#8E3350}
+.btn.ghost{background:#fff;color:var(--rose)}
+.btn.ghost:hover{background:var(--blush)}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(251,246,245,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-family:var(--hand);font-weight:600;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:28px;height:28px;flex:none}
+nav ul{display:flex;gap:22px;list-style:none;padding:0;font-size:14px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--rose);text-decoration:underline}
+.bar .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media (max-width:860px){nav{display:none}}
+@media (max-width:760px){.bar .btn{display:none}}
+
+/* ファーストビュー */
+.hero{padding-block:clamp(32px,5vw,64px) clamp(56px,8vw,88px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px);align-items:center}
+.hero-text{display:grid;gap:22px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.4}
+.hero-text p{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.first{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);list-style:none;padding:0}
+.first li::before{content:"✿ ";color:var(--mimosa)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mosaic img{border-radius:999px 999px 18px 18px;aspect-ratio:3/4;object-fit:cover;width:100%;background:#fff}
+.mosaic img:nth-child(2){transform:translateY(28px)}
+.mosaic img:nth-child(5){transform:translateY(28px)}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr}.mosaic img:nth-child(n+4){display:none}}
+
+/* ギャラリー */
+.gallery-band{background:#fff;border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+.gallery li{display:grid;gap:8px;align-content:start}
+.gallery img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%;background:var(--base)}
+.gallery b{font-weight:700;font-size:14px;line-height:1.5}
+.gallery span{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.gallery-empty{color:var(--soft)}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 料金 */
+.tabs{display:flex;gap:0;margin-bottom:0;border-bottom:2px solid var(--line)}
+.tabs button{font:inherit;font-family:var(--hand);font-weight:600;font-size:18px;min-height:52px;padding:0 22px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--rose);border-bottom-color:var(--rose)}
+.price{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:clamp(18px,3vw,28px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:700}
+.row .yen{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.row .yen small{font-size:12px;font-weight:500;color:var(--soft)}
+.row p{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.row.first-price{background:var(--blush);border-radius:12px;padding:16px;border-bottom:0;margin-bottom:8px}
+.price-note{margin-top:16px;font-size:13px;color:var(--soft);display:grid;gap:4px}
+
+/* 初めての方へ */
+.welcome{background:var(--blush)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{background:#fff;border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start;counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--hand);font-weight:600;font-size:28px;line-height:1;color:var(--rose)}
+.steps h3{font-size:18px}
+.steps p{font-size:14px;color:var(--soft)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+.rules{margin-top:24px;background:#fff;border-radius:18px;padding:20px 24px;display:grid;gap:6px;font-size:14px}
+.rules h3{font-size:17px;margin-bottom:4px}
+.rules ul{padding-left:1.2em;color:var(--soft);display:grid;gap:4px}
+
+/* スタッフ */
+.staff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.person{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
+.person img{border-radius:50%;aspect-ratio:1;object-fit:cover;background:var(--blush)}
+.person .name{font-family:var(--hand);font-weight:600;font-size:21px}
+.person .role{font-size:13px;color:var(--rose);font-weight:700}
+.person p{font-size:14px;color:var(--soft)}
+@media (max-width:760px){.staff{grid-template-columns:1fr}.person{grid-template-columns:96px minmax(0,1fr)}}
+
+/* よくある質問 */
+.faq{display:grid;gap:10px;max-width:800px}
+.faq details{background:#fff;border-radius:14px;border:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--rose);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 20px 18px;color:var(--soft)}
+
+/* アクセス */
+.access{background:#fff;border-top:1px solid var(--line)}
+.access .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+.info{display:grid;grid-template-columns:7em minmax(0,1fr);border-top:1px solid var(--line)}
+.info dt,.info dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.info dt{font-weight:700;font-size:14px}
+.info dd{font-size:15px}
+.hours{display:grid;gap:2px}
+.map{border-radius:20px;overflow:hidden;min-height:320px;background:var(--base);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+@media (max-width:760px){.access .in{grid-template-columns:1fr}.info{grid-template-columns:6em minmax(0,1fr)}}
+
+.last{background:var(--ink);color:#fff;text-align:center}
+.last .in{display:grid;gap:20px;justify-items:center}
+.last p{color:#D8CCD0}
+.last .btn{background:var(--mimosa);color:var(--ink);border-color:var(--mimosa)}
+.last .btn:hover{background:#F2D46F}
+.last .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.last .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.tel-big{font-family:var(--hand);font-weight:600;font-size:clamp(26px,4vw,34px);color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+footer{padding-block:28px 120px;font-size:13px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (min-width:761px){footer{padding-bottom:28px}}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(251,246,245,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.dock a{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 4px;min-height:52px;border-radius:12px;font-size:12px;font-weight:700;text-decoration:none;color:var(--rose);background:#fff;border:1px solid var(--line)}
+.dock a.main{flex:1.4;background:var(--rose);color:#fff;border-color:var(--rose)}
+.dock svg{width:20px;height:20px}
+@media (max-width:760px){.dock{display:flex}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div style="background:#1D2130;color:#fff;font-size:13px;line-height:1.6;padding:8px max(16px,env(safe-area-inset-left,0px));text-align:center">これは「ネイル・まつげサロン向け LPテンプレート」の見本です。名前・住所・料金はすべて架空です。 <a data-demo-item href="https://se30-note.booth.pm/" style="color:#F2DDA4">BOOTHで見る（2,980円）</a></div>
+
+<header>
+  <div class="in bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#A8405F"/><g fill="#E9C34A"><circle cx="16" cy="10" r="3.2"/><circle cx="10.5" cy="16" r="3.2"/><circle cx="21.5" cy="16" r="3.2"/><circle cx="16" cy="22" r="3.2"/></g><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg><span data-shop="name">nail &amp; lash mimosa</span></a>
+    <nav aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#gallery">デザイン</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#welcome">初めての方へ</a></li>
+        <li><a href="#staff">スタッフ</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <a class="btn" data-link="reserve" href="#">ネットで予約</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="in">
+    <!-- ✏️ 見出しと説明文 -->
+    <div class="hero-text">
+      <h1><span class="nb">指先とまつげで、</span><br><span class="nb">毎日を少し</span><span class="nb">たのしく。</span></h1>
+      <p>お仕事に合わせたシンプルなネイルから、季節のデザインまで。なりたい雰囲気をお聞きして、手の形や生活に合うデザインを一緒に決めます。</p>
+      <div class="btns">
+        <a class="btn" data-link="reserve" href="#">ネットで予約する</a>
+        <a class="btn ghost" href="#gallery">デザインを見る</a>
+      </div>
+      <ul class="first"><li>初回のお客様 10%オフ</li><li data-shop="access">〇〇駅 西口から徒歩2分</li></ul>
+    </div>
+    <!-- ✏️ 写真：images/design1〜6.svg を差しかえ -->
+    <div class="mosaic" aria-hidden="true">
+      <img src="images/design1.svg" alt="" width="600" height="600">
+      <img src="images/design3.svg" alt="" width="600" height="600">
+      <img src="images/design5.svg" alt="" width="600" height="600">
+      <img src="images/design2.svg" alt="" width="600" height="600">
+      <img src="images/design4.svg" alt="" width="600" height="600">
+      <img src="images/lash1.svg" alt="" width="600" height="600">
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ デザインの一覧：<li> の data-tag に「simple office season lash」のどれかを書くと、上のボタンで絞りこめます -->
+<section class="gallery-band" id="gallery" aria-labelledby="gallery-title">
+  <div class="in">
+    <div class="head">
+      <h2 id="gallery-title">デザインを見る</h2>
+      <p class="lead">気になるデザインの画面を、予約のときに見せてください。色や本数は変えられます。</p>
+    </div>
+    <div class="chips" role="group" aria-label="デザインの種類で絞りこむ">
+      <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" data-filter="simple" aria-pressed="false">シンプル</button>
+      <button type="button" data-filter="office" aria-pressed="false">オフィス向け</button>
+      <button type="button" data-filter="season" aria-pressed="false">季節</button>
+      <button type="button" data-filter="lash" aria-pressed="false">まつげ</button>
+    </div>
+    <ul class="gallery" aria-live="polite">
+      <li data-tag="simple office"><img src="images/design1.svg" alt="ベージュのワンカラー" width="600" height="600" loading="lazy"><b>ベージュのワンカラー</b><span>ハンド 6,050円</span></li>
+      <li data-tag="simple office"><img src="images/design2.svg" alt="細いラインのフレンチ" width="600" height="600" loading="lazy"><b>細いラインのフレンチ</b><span>ハンド 7,150円</span></li>
+      <li data-tag="season"><img src="images/design3.svg" alt="ミモザのアート" width="600" height="600" loading="lazy"><b>ミモザのアート（春）</b><span>ハンド 8,800円</span></li>
+      <li data-tag="simple"><img src="images/design4.svg" alt="くすみピンクのグラデーション" width="600" height="600" loading="lazy"><b>くすみピンクのグラデーション</b><span>ハンド 6,600円</span></li>
+      <li data-tag="season"><img src="images/design5.svg" alt="ボルドーとゴールド" width="600" height="600" loading="lazy"><b>ボルドーとゴールド（冬）</b><span>ハンド 8,250円</span></li>
+      <li data-tag="office"><img src="images/design6.svg" alt="ミルク色のニュアンス" width="600" height="600" loading="lazy"><b>ミルク色のニュアンス</b><span>ハンド 7,700円</span></li>
+      <li data-tag="lash"><img src="images/lash1.svg" alt="自然なまつげエクステ" width="600" height="600" loading="lazy"><b>ナチュラル 100本</b><span>まつげ 6,600円</span></li>
+      <li data-tag="lash"><img src="images/lash2.svg" alt="ぱっちりしたまつげエクステ" width="600" height="600" loading="lazy"><b>ぱっちり 140本</b><span>まつげ 8,250円</span></li>
+    </ul>
+    <p class="gallery-empty" data-empty hidden>このデザインは、いま準備中です。</p>
+  </div>
+</section>
+
+<!-- ✏️ 料金：値段は税込の総額で書きます。「タブ」ごとに中身があります -->
+<section id="price" aria-labelledby="price-title">
+  <div class="in">
+    <div class="head">
+      <h2 id="price-title">料金</h2>
+      <p class="lead">表示はすべて税込です。デザインを決めたあと、施術の前に金額をお伝えします。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="料金の種類">
+      <button type="button" role="tab" id="t-hand" aria-controls="p-hand" aria-selected="true">ハンド</button>
+      <button type="button" role="tab" id="t-foot" aria-controls="p-foot" aria-selected="false" tabindex="-1">フット</button>
+      <button type="button" role="tab" id="t-lash" aria-controls="p-lash" aria-selected="false" tabindex="-1">まつげ</button>
+    </div>
+    <div class="price" role="tabpanel" id="p-hand" aria-labelledby="t-hand">
+      <div class="row first-price"><b>はじめての方</b><span class="yen">10%オフ</span><p>ハンド・フット・まつげ、どのメニューでも使えます。</p></div>
+      <div class="row"><b>ワンカラー</b><span class="yen">6,050円</span><p>同じ色1色。ラメの追加は無料です。</p></div>
+      <div class="row"><b>グラデーション・フレンチ</b><span class="yen">6,600円〜</span><p>フレンチの線の太さで変わります。</p></div>
+      <div class="row"><b>デザイン（アート2本まで）</b><span class="yen">7,700円〜</span><p>アートの本数とパーツで変わります。最大 9,900円です。</p></div>
+      <div class="row"><b>ほかのお店のジェルをとる</b><span class="yen">1,650円</span><p>当店で付けたジェルをとるのは無料です。</p></div>
+    </div>
+    <div class="price" role="tabpanel" id="p-foot" aria-labelledby="t-foot" hidden>
+      <div class="row"><b>フット ワンカラー</b><span class="yen">7,150円</span><p>かかとのケアは別メニューです。</p></div>
+      <div class="row"><b>フット デザイン</b><span class="yen">8,250円〜</span><p>最大 9,900円です。</p></div>
+      <div class="row"><b>かかとのケア</b><span class="yen">3,300円</span></div>
+    </div>
+    <div class="price" role="tabpanel" id="p-lash" aria-labelledby="t-lash" hidden>
+      <div class="row"><b>まつげエクステ 100本まで</b><span class="yen">6,600円</span><p>自然な長さで、はじめての方に多いメニューです。</p></div>
+      <div class="row"><b>まつげエクステ 140本まで</b><span class="yen">8,250円</span></div>
+      <div class="row"><b>まつげパーマ</b><span class="yen">5,500円</span><p>トリートメントつき。</p></div>
+      <div class="row"><b>ほかのお店のエクステをとる</b><span class="yen">1,100円</span></div>
+    </div>
+    <div class="price-note">
+      <p>※ まつげエクステ・まつげパーマは、美容師の資格を持つスタッフが行います。</p>
+      <p>※ 上のメニューと値段は記入例です。お店の実際の料金に書きかえてください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ 初めての方へ（順番があるので番号つき） -->
+<section class="welcome" id="welcome" aria-labelledby="welcome-title">
+  <div class="in">
+    <div class="head">
+      <h2 id="welcome-title">初めての方へ</h2>
+      <p class="lead">初回は、デザインを決める時間をふくめて、ハンドで約2時間です。</p>
+    </div>
+    <ol class="steps">
+      <li><h3>ご予約</h3><p>ネット予約かLINEで。デザインが決まっていなくても大丈夫です。</p></li>
+      <li><h3>カウンセリング</h3><p>お仕事やふだんの服装、爪の悩みをお聞きして、デザインを一緒に決めます。</p></li>
+      <li><h3>施術</h3><p>爪の形を整えてから施術します。痛いところがあれば、いつでもお伝えください。</p></li>
+      <li><h3>おうちでのケア</h3><p>長持ちさせるコツと、次のご予約の目安（約3〜4週間後）をお伝えします。</p></li>
+    </ol>
+    <div class="rules">
+      <h3>ご予約の前に</h3>
+      <ul>
+        <li>10分以上おくれる場合は、内容を変えさせていただくことがあります。</li>
+        <li>キャンセルは前日までにご連絡ください。当日のキャンセルは、料金の50%をいただきます。</li>
+        <li>まつげエクステの日は、アイメイクをせずにお越しください。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ スタッフ：写真は images/staff1.svg・staff2.svg を差しかえ。<div class="person"> から </div> までが1人です -->
+<section id="staff" aria-labelledby="staff-title">
+  <div class="in">
+    <div class="head"><h2 id="staff-title">スタッフ</h2></div>
+    <div class="staff">
+      <div class="person"><img src="images/staff1.svg" alt="ネイリスト 小林の写真" width="240" height="240" loading="lazy"><div><p class="role">オーナー・ネイリスト</p><p class="name">小林 あや</p><p>ネイリスト歴11年。爪が薄い・割れやすいなど、爪の悩みのご相談が得意です。</p></div></div>
+      <div class="person"><img src="images/staff2.svg" alt="アイリスト 森の写真" width="240" height="240" loading="lazy"><div><p class="role">アイリスト（美容師）</p><p class="name">森 なつみ</p><p>アイリスト歴6年。目の形に合わせて、自然に見える長さとカールを提案します。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ よくある質問 -->
+<section id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="in">
+    <div class="head"><h2 id="faq-title">よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>ジェルネイルはどのくらいもちますか？</summary><p>3〜4週間が目安です。爪がのびてきたら、付けかえのご予約をおすすめしています。</p></details>
+      <details><summary>仕事でネイルができない日があります。</summary><p>透明やうすいベージュなど、目立たないデザインもあります。カウンセリングでご相談ください。</p></details>
+      <details><summary>子ども連れでも行けますか？</summary><p>個室が空いている時間であれば大丈夫です。予約のときにお知らせください。</p></details>
+      <details><summary>駐車場はありますか？</summary><p>お店の駐車場はありません。近くのコインパーキングをご利用ください。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="access" id="access" aria-labelledby="access-title">
+  <div class="in">
+    <div>
+      <div class="head"><h2 id="access-title">アクセス・営業時間</h2></div>
+      <dl class="info">
+        <dt>住所</dt><dd>〒<span data-shop="zip">000-0000</span><br><span data-shop="address">東京都〇〇区〇〇町2-3-4</span></dd>
+        <dt>アクセス</dt><dd data-shop="access">〇〇駅 西口から徒歩2分</dd>
+        <dt>営業時間</dt><dd><div class="hours" data-hours></div></dd>
+        <dt>席</dt><dd data-shop="seats">ネイル2席・まつげ1席</dd>
+        <dt>お支払い</dt><dd data-shop="payment">現金・クレジットカード</dd>
+        <dt>電話</dt><dd><a data-link="tel" data-shop="tel" href="#">03-0000-0000</a></dd>
+      </dl>
+    </div>
+    <div class="map" data-map></div>
+  </div>
+</section>
+
+<section class="last" aria-labelledby="last-title">
+  <div class="in">
+    <h2 id="last-title">ご予約・ご相談</h2>
+    <p>ネット予約は24時間受け付けています。新しいデザインは Instagram でお知らせしています。</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" data-link="reserve" href="#">ネットで予約する</a>
+      <a class="btn ghost" data-link="instagram" href="#">Instagramを見る</a>
+      <a class="btn ghost" data-link="line" href="#">LINEで相談する</a>
+    </div>
+    <a class="tel-big" data-link="tel" data-shop="tel" href="#">03-0000-0000</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><span>© <span data-year></span> <span data-shop="name">nail &amp; lash mimosa</span></span></div>
+</footer>
+
+<div class="dock" aria-label="予約・お問い合わせ">
+  <a data-link="tel" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話</a>
+  <a class="main" data-link="reserve" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ネット予約</a>
+  <a data-link="instagram" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+</div>
+
+<!-- ここから下は、さわらなくて大丈夫です -->
+<script>
+(function(){
+  var S = window.SHOP || {};
+  document.querySelectorAll("[data-shop]").forEach(function(el){ var v = S[el.getAttribute("data-shop")]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-link]").forEach(function(el){
+    var k = el.getAttribute("data-link");
+    var v = k === "tel" ? (S.tel ? "tel:" + S.tel.replace(/[^0-9+]/g, "") : "") : S[k];
+    if (v) { el.href = v; if (/^https?:/.test(v)) { el.target = "_blank"; el.rel = "noopener"; } } else { el.hidden = true; }
+  });
+  var h = document.querySelector("[data-hours]");
+  if (h && S.hours) h.innerHTML = S.hours.map(function(r){ return "<span><b>" + r[0] + "</b>　" + r[1] + "</span>"; }).join("");
+  var m = document.querySelector("[data-map]");
+  if (m && S.address) { var f = document.createElement("iframe"); f.title = "地図：" + S.address; f.loading = "lazy";
+    f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(S.address) + "&z=16&output=embed"; m.appendChild(f); }
+  document.querySelectorAll("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
+
+  /* デザインの絞りこみ */
+  var chips = document.querySelectorAll("[data-filter]"), items = document.querySelectorAll(".gallery li"), empty = document.querySelector("[data-empty]");
+  chips.forEach(function(c){ c.addEventListener("click", function(){
+    var f = c.getAttribute("data-filter"), n = 0;
+    chips.forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+    items.forEach(function(li){ var on = f === "all" || (" " + li.getAttribute("data-tag") + " ").indexOf(" " + f + " ") >= 0; li.hidden = !on; if (on) n++; });
+    if (empty) empty.hidden = n > 0;
+  }); });
+
+  /* 料金のタブ */
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function sel(tab){ tabs.forEach(function(x){ var on = x === tab; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); }
+  tabs.forEach(function(x, i){ x.addEventListener("click", function(){ sel(x); });
+    x.addEventListener("keydown", function(e){ var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (n) { var y = tabs[(i + n + tabs.length) % tabs.length]; sel(y); y.focus(); } }); });
+
+  var ld = { "@context":"https://schema.org", "@type":"NailSalon", "name":S.name, "alternateName":S.nameKana,
+    "description":S.catch, "telephone":S.tel, "url":location.href.split("#")[0],
+    "address":{ "@type":"PostalAddress", "postalCode":S.zip, "streetAddress":S.address, "addressCountry":"JP" } };
+  var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

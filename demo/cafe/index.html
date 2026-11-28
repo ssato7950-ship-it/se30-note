@@ -375,7 +375,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   var now = new Date(), today = DAYS[now.getDay()], mins = now.getHours()*60 + now.getMinutes(), sp = span(W[today]);
   var lo = +S.lastOrder || 0, open = sp && mins >= sp[0] && mins < sp[1];
   var label, sub;
-  if (open) { label = "いま営業中"; sub = "本日は " + hm(sp[1]) + " まで" + (lo ? "（ラストオーダー " + hm(sp[1]-lo) + "）" : ""); }
+  if (open) { label = "いま営業中"; sub = (lo && mins >= sp[1]-lo) ? "ラストオーダーは終わりました（" + hm(sp[1]) + " 閉店）" : "本日は " + hm(sp[1]) + " まで" + (lo ? "（ラストオーダー " + hm(sp[1]-lo) + "）" : ""); }
   else if (sp && mins < sp[0]) { label = "準備中"; sub = "本日は " + hm(sp[0]) + " に開店します"; }
   else {
     label = sp ? "本日の営業は終了" : "本日はお休み";
